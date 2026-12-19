@@ -1,0 +1,20 @@
+{
+  "enable": {
+    "type": "bool",
+    "widget": "checkbox",
+    "label": "Enable ext4",
+    "default": false
+  },
+  "device": {
+    "type": "string",
+    "widget": "text",
+    "label": "Target Disk",
+    "default": "/dev/nvme0n1"
+  },
+  "espSize": {
+    "type": "string",
+    "widget": "text",
+    "label": "EFI System Partition Size",
+    "default": "1024M"
+  }
+}

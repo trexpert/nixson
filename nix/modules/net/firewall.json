@@ -1,0 +1,53 @@
+{
+  "enable": {
+    "type": "bool",
+    "widget": "checkbox",
+    "label": "Enable Firewall",
+    "default": false
+  },
+  "allowedPorts": {
+    "type": "list",
+    "widget": "firewall-ports",
+    "label": "Allowed Ports",
+    "default": [],
+    "itemType": {
+      "type": "object",
+      "fields": {
+        "protocol": {
+          "type": "enum",
+          "values": ["tcp", "udp"],
+          "widget": "select",
+          "label": "Protocol",
+          "required": true
+        },
+        "port": {
+          "type": "port",
+          "nullable": true,
+          "widget": "number",
+          "label": "Port",
+          "min": 1,
+          "max": 65535,
+          "default": null
+        },
+        "from": {
+          "type": "port",
+          "nullable": true,
+          "widget": "number",
+          "label": "From",
+          "min": 1,
+          "max": 65535,
+          "default": null
+        },
+        "to": {
+          "type": "port",
+          "nullable": true,
+          "widget": "number",
+          "label": "To",
+          "min": 1,
+          "max": 65535,
+          "default": null
+        }
+      }
+    }
+  }
+}

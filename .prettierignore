@@ -1,0 +1,16 @@
+# Dependencies, generated assets, runtime data, and pipeline artifacts
+**/node_modules/
+**/vendor/
+**/dist/
+apps/frontend/tsconfig.tsbuildinfo
+nix/inventory/
+inventory/
+hosts/hardware/
+.ai/
+CLAUDE_REPORT.md
+CLAUDE_BLOCKED.md
+
+# Lockfiles are maintained by their owning tools, never a generic formatter.
+**/*lock.json
+**/*lock.yaml
+**/flake.lock

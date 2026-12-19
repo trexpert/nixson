@@ -1,0 +1,8 @@
+{
+  "modules": ["resolved"],
+  "packages": ["hello"],
+  "users": {},
+  "mod-resolved": {
+    "enable": false
+  }
+}

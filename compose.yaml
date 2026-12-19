@@ -1,0 +1,72 @@
+services:
+  nixson:
+    image: ${REGISTRY_URL:-nixson-local}${REGISTRY_OWNER:+/${REGISTRY_OWNER}}/nixson:${NIXSON_VERSION:-dev}
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+      target: backend
+    restart: unless-stopped
+    init: true
+
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    cap_add:
+      - NET_ADMIN
+    tmpfs:
+      - /run/nixson-ssh-private:mode=0700
+
+    environment:
+      NIX_REPOSITORY: ${NIX_REPOSITORY:-}
+      NIX_REPOSITORY_KEY: ${NIX_REPOSITORY_KEY:-}
+      NIX_DEPLOYMENT_KEY: ${NIX_DEPLOYMENT_KEY:-}
+      GIT_USERNAME: ${GIT_USERNAME:-nixson}
+      GIT_USERMAIL: ${GIT_USERMAIL:-nixson@example.invalid}
+      VITE_OIDC_AUTHORITY: ${VITE_OIDC_AUTHORITY:-}
+      VITE_OIDC_CLIENT_ID: ${VITE_OIDC_CLIENT_ID:-}
+    ports:
+      - "127.0.0.1:${BACKEND_PORT:-8787}:8787"
+    volumes:
+      - inventory:/inventory
+      - repository:/repo
+      - ssh-storage:/ssh-storage
+      - nix-store:/nix
+      - wireguard-storage:/wireguard-storage
+      - type: bind
+        source: ./.secrets
+        target: /run/nixson-ssh
+        read_only: true
+        bind:
+          create_host_path: false
+
+  nixson-ui:
+    image: ${REGISTRY_URL:-nixson-local}${REGISTRY_OWNER:+/${REGISTRY_OWNER}}/nixson-ui:${NIXSON_VERSION:-dev}
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+      target: frontend
+    init: true
+
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+
+    environment:
+      VITE_BACKEND_PROXY_URL: http://nixson:8787
+      VITE_OIDC_AUTHORITY: ${VITE_OIDC_AUTHORITY:-}
+      VITE_OIDC_CLIENT_ID: ${VITE_OIDC_CLIENT_ID:-}
+      VITE_ALLOWED_HOSTS: ${VITE_ALLOWED_HOSTS:-}
+    ports:
+      - "127.0.0.1:${FRONTEND_PORT:-5173}:4173"
+
+    depends_on:
+      - nixson
+
+volumes:
+  inventory:
+  repository:
+  ssh-storage:
+  nix-store:
+  wireguard-storage:

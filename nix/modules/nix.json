@@ -1,0 +1,9 @@
+{
+  "trustedUsers": {
+    "type": "list",
+    "itemType": "string",
+    "widget": "user-list",
+    "label": "Trusted Nix Users",
+    "default": ["nixson"]
+  }
+}

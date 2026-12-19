@@ -1,0 +1,15 @@
+{
+  "enable": {
+    "type": "bool",
+    "widget": "checkbox",
+    "label": "Enable Static IPv4 Routes",
+    "default": false
+  },
+  "routes": {
+    "type": "list",
+    "itemType": "string",
+    "widget": "string-list",
+    "label": "Static IPv4 Routes",
+    "default": []
+  }
+}

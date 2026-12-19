@@ -1,0 +1,22 @@
+{
+  "enable": {
+    "type": "bool",
+    "widget": "checkbox",
+    "label": "Enable VLAN",
+    "default": true
+  },
+  "id": {
+    "type": "int",
+    "widget": "number",
+    "label": "VLAN ID",
+    "default": 99,
+    "min": 1,
+    "max": 4094
+  },
+  "interface": {
+    "type": "string",
+    "widget": "text",
+    "label": "Parent Interface",
+    "default": "eno1"
+  }
+}

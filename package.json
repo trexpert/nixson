@@ -1,0 +1,19 @@
+{
+  "name": "nixson",
+  "private": true,
+  "license": "MIT",
+
+  "workspaces": [
+    "apps/frontend",
+    "apps/backend"
+  ],
+  "scripts": {
+    "dev": "npm run dev --workspace apps/backend & npm run dev --workspace apps/frontend",
+    "build": "npm run build --workspace apps/frontend && npm run build --workspace apps/backend",
+    "prettier": "npm run prettier --workspace apps/frontend && npm run prettier --workspace apps/backend",
+    "format": "node scripts/quality.mjs format",
+    "format:check": "node scripts/quality.mjs format:check",
+    "lint": "node scripts/quality.mjs lint",
+    "test": "node --test apps/backend/test/*.test.js apps/frontend/test/*.test.js"
+  }
+}

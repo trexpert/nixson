@@ -1,0 +1,69 @@
+{
+  "enable": {
+    "type": "bool",
+    "widget": "checkbox",
+    "label": "Enable Networking",
+    "default": true
+  },
+  "useDHCP": {
+    "type": "bool",
+    "widget": "checkbox",
+    "label": "Use DHCP",
+    "default": true
+  },
+  "dhcpcd.enable": {
+    "type": "bool",
+    "widget": "checkbox",
+    "label": "Enable dhcpcd",
+    "defaultFrom": "useDHCP"
+  },
+  "dhcpcd.setHostname": {
+    "type": "bool",
+    "widget": "checkbox",
+    "label": "Allow dhcpcd to Set Hostname",
+    "default": false
+  },
+  "interface": {
+    "type": "string",
+    "nullable": true,
+    "widget": "text",
+    "label": "Interface",
+    "default": null
+  },
+  "ipv4": {
+    "type": "string",
+    "nullable": true,
+    "widget": "text",
+    "label": "Static IPv4 Address",
+    "default": null
+  },
+  "prefixLength": {
+    "type": "int",
+    "widget": "number",
+    "label": "IPv4 Prefix Length",
+    "default": 24,
+    "min": 0,
+    "max": 32
+  },
+  "gateway": {
+    "type": "string",
+    "nullable": true,
+    "widget": "text",
+    "label": "IPv4 Gateway",
+    "default": null
+  },
+  "nameservers": {
+    "type": "list",
+    "itemType": "string",
+    "widget": "string-list",
+    "label": "DNS Servers",
+    "default": []
+  },
+  "search": {
+    "type": "list",
+    "itemType": "string",
+    "widget": "string-list",
+    "label": "DNS Search Domains",
+    "default": []
+  }
+}

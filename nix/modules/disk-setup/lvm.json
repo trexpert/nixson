@@ -1,0 +1,20 @@
+{
+  "enable": {
+    "type": "bool",
+    "widget": "checkbox",
+    "label": "Enable LVM",
+    "default": true
+  },
+  "device": {
+    "type": "string",
+    "widget": "text",
+    "label": "Target Disk",
+    "default": "/dev/sda"
+  },
+  "espSize": {
+    "type": "string",
+    "widget": "text",
+    "label": "EFI System Partition Size",
+    "default": "1024M"
+  }
+}

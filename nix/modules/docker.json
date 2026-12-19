@@ -1,0 +1,28 @@
+{
+  "enable": {
+    "type": "bool",
+    "widget": "checkbox",
+    "label": "Enable Docker",
+    "default": true
+  },
+  "rootless": {
+    "type": "bool",
+    "widget": "checkbox",
+    "label": "Rootless Docker",
+    "default": false
+  },
+  "users": {
+    "type": "list",
+    "itemType": "string",
+    "widget": "user-list",
+    "label": "Docker Users",
+    "default": []
+  },
+  "insecureRegistries": {
+    "type": "list",
+    "itemType": "string",
+    "widget": "string-list",
+    "label": "Insecure Registries",
+    "default": []
+  }
+}

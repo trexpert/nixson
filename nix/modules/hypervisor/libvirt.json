@@ -1,0 +1,27 @@
+{
+  "enable": {
+    "type": "bool",
+    "widget": "checkbox",
+    "label": "Enable Libvirt",
+    "default": true
+  },
+  "rootless": {
+    "type": "bool",
+    "widget": "checkbox",
+    "label": "Rootless QEMU",
+    "default": true
+  },
+  "manager": {
+    "type": "bool",
+    "widget": "checkbox",
+    "label": "Enable Virtual Machine Manager",
+    "default": true
+  },
+  "users": {
+    "type": "list",
+    "itemType": "string",
+    "widget": "user-list",
+    "label": "Libvirt Users",
+    "default": []
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "enable": {
+    "type": "bool",
+    "widget": "checkbox",
+    "label": "Enable systemd-resolved",
+    "default": true
+  },
+  "settings.Resolve.LLMNR": {
+    "type": "bool",
+    "widget": "checkbox",
+    "label": "Enable LLMNR",
+    "default": false
+  },
+  "settings.Resolve.MulticastDNS": {
+    "type": "bool",
+    "widget": "checkbox",
+    "label": "Enable Multicast DNS",
+    "default": false
+  },
+  "settings.Resolve.DNSOverTLS": {
+    "type": "enum",
+    "widget": "select",
+    "label": "DNS over TLS",
+    "values": ["false", "true", "opportunistic"],
+    "default": "false"
+  },
+  "settings.Resolve.Domain": {
+    "type": "list",
+    "itemType": "string",
+    "widget": "string-list",
+    "label": "Resolve Domains",
+    "default": []
+  },
+  "dnsDelegates": {
+    "type": "list",
+    "itemType": "string",
+    "widget": "string-list",
+    "label": "DNS Delegates",
+    "default": []
+  }
+}

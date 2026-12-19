@@ -1,0 +1,14 @@
+{
+  "enable": {
+    "type": "bool",
+    "widget": "checkbox",
+    "label": "Enable Telegraf",
+    "default": true
+  },
+  "domain": {
+    "type": "string",
+    "widget": "text",
+    "label": "Output URL (including scheme and port)",
+    "required": true
+  }
+}

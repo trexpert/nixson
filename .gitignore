@@ -1,0 +1,17 @@
+.idea/
+node_modules/
+/apps/frontend/dist/
+/apps/frontend/tsconfig.tsbuildinfo
+nix/inventory/*
+!nix/inventory/deployment.json
+!nix/inventory/pubkeys.json
+!nix/inventory/machines/
+nix/inventory/machines/*
+!nix/inventory/machines/demo.json
+!nix/inventory/templates/
+nix/inventory/templates/*
+!nix/inventory/templates/base.json
+/.env
+/.secrets/
+docker/.*
+just/.*

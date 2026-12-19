@@ -1,0 +1,14 @@
+{
+  "enable": {
+    "type": "bool",
+    "widget": "checkbox",
+    "label": "Enable Automatic Upgrades",
+    "default": true
+  },
+  "automaticReboot": {
+    "type": "bool",
+    "widget": "checkbox",
+    "label": "Automatic Reboot",
+    "default": true
+  }
+}

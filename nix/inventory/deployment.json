@@ -1,0 +1,6 @@
+[
+  {
+    "machine": "demo",
+    "target": "root@demo.example.invalid:22"
+  }
+]

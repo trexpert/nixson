@@ -1,0 +1,57 @@
+{
+  "enable": {
+    "type": "bool",
+    "widget": "checkbox",
+    "label": "Enable WireGuard",
+    "default": false
+  },
+  "interface": {
+    "type": "string",
+    "widget": "text",
+    "label": "Interface",
+    "default": "wg0"
+  },
+  "serverIPv4": {
+    "type": "string",
+    "widget": "text",
+    "label": "Server IPv4 Address",
+    "required": true
+  },
+  "port": {
+    "type": "port",
+    "widget": "number-random",
+    "label": "WireGuard Port",
+    "default": 51820,
+    "min": 1,
+    "max": 65535
+  },
+  "privateKeyFile": {
+    "type": "path",
+    "widget": "text",
+    "label": "Private Key File",
+    "default": "/var/lib/wireguard/privatekey"
+  },
+  "peers": {
+    "type": "list",
+    "widget": "json",
+    "label": "WireGuard Peers",
+    "default": [],
+    "itemType": {
+      "type": "object",
+      "fields": {
+        "ip": {
+          "type": "string",
+          "widget": "text",
+          "label": "IPv4 Address",
+          "required": true
+        },
+        "pubkey": {
+          "type": "string",
+          "widget": "text",
+          "label": "Public Key",
+          "required": true
+        }
+      }
+    }
+  }
+}

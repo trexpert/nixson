@@ -1,0 +1,65 @@
+{
+  "enable": {
+    "type": "bool",
+    "widget": "checkbox",
+    "label": "Enable OpenSSH",
+    "default": true
+  },
+  "openFirewall": {
+    "type": "bool",
+    "widget": "checkbox",
+    "label": "Open Firewall",
+    "default": false
+  },
+  "port": {
+    "type": "port",
+    "widget": "number-random",
+    "label": "SSH Port",
+    "default": 22,
+    "min": 1,
+    "max": 65535
+  },
+  "listenAddresses": {
+    "type": "list",
+    "itemType": "singleLineString",
+    "widget": "string-list",
+    "label": "Listen Addresses",
+    "default": []
+  },
+  "allowUsers": {
+    "type": "list",
+    "itemType": "string",
+    "widget": "user-list",
+    "label": "Allowed Users",
+    "default": []
+  },
+  "allowTcpForwarding": {
+    "type": "bool",
+    "widget": "checkbox",
+    "label": "Allow TCP Forwarding",
+    "default": false
+  },
+  "allowAgentForwarding": {
+    "type": "bool",
+    "widget": "checkbox",
+    "label": "Allow Agent Forwarding",
+    "default": false
+  },
+  "internalSftpUsers": {
+    "type": "attrs",
+    "widget": "json",
+    "label": "Internal SFTP Users",
+    "default": {},
+    "itemType": {
+      "type": "object",
+      "fields": {
+        "address": {
+          "type": "singleLineString",
+          "widget": "text",
+          "label": "Address",
+          "required": true
+        }
+      }
+    }
+  }
+}
