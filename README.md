@@ -14,6 +14,9 @@ Git repository, giving you one place to edit a fleet, install machines with NixO
 [Standalone module testing](#standalone-module-testing) ·
 [Development](#development) · [Contributing](#contributing)
 
+[GitHub](https://github.com/trexpert/nixson) is the primary repository for issues, pull requests, and private
+security reports. [Codeberg](https://codeberg.org/trexpert/nixson) mirrors the repository.
+
 ## Is Nixson vibe-coded?
 
 Almost. I started Nixson without relying on AI. As I saw how much it could speed up development, AI began to play a
@@ -216,8 +219,9 @@ check formatting. The quality scripts use the locked workspace dependencies and 
 Try Nixson with a test inventory and tell us where the workflow falls short. For changes, keep the diff focused,
 use sanitized examples, and describe what you verified. See the [repository conventions](AGENTS.md).
 
-Use a trusted private maintainer channel for security reports. Keep credentials, private infrastructure details,
-and vulnerability details out of public issues.
+Report vulnerabilities privately through [GitHub Security](https://github.com/trexpert/nixson/security).
+If private reporting is unavailable, use a trusted private maintainer channel. Keep credentials, private
+infrastructure details, and vulnerability details out of public issues.
 
 ## Publishing container images
 
