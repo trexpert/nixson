@@ -1,6 +1,7 @@
-ARG VERSION_NIXOS=2.35.2
+ARG VERSION_NIXOS=2.36.1
+ARG VERSION_NODE=26.15.1-alpine3.25
 
-FROM node:26.15.0-alpine AS frontend-build
+FROM node:${VERSION_NODE} AS frontend-build
 
 WORKDIR /app
 

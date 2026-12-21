@@ -13,7 +13,7 @@ in
   };
 
   config = {
-    system.stateVersion = "26.05";
+    system.stateVersion = "26.11";
 
     nix.settings = {
       # Do not allow arbitrary users to configure binary cache keys etc.
